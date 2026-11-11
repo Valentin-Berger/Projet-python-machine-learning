@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 from datetime import datetime
+from pyproj import Transformer
 
 # Importation des données
 dpe_data = pd.read_csv("dpe_data_full.csv")
@@ -24,6 +25,25 @@ cout_moyen_chauffage = dpe_data[dpe_data["type_batiment"].isin(["maison", "appar
 nombre_communes = dpe_data["Ville"].nunique()
 age_moyen_logement = datetime.now().year - (dpe_data["annee_construction"].mean().item())
 
+# Supression des valeurs manquantes
+dpe_data = dpe_data[
+    (dpe_data["coordonnee_cartographique_x_ban"] != 0) &
+    (dpe_data["coordonnee_cartographique_y_ban"] != 0)
+]
+
+dpe_data = dpe_data.dropna(
+    subset=[
+        "coordonnee_cartographique_x_ban",
+        "coordonnee_cartographique_y_ban"
+    ]
+)
+
+# Conversion des coordonnées géographique Lambert 93 (utilisé en France) en WGS84 (sysème mondial)
+lambert93_to_wgs84 = Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
+dpe_data["longitude"], dpe_data["latitude"] = lambert93_to_wgs84.transform(
+    dpe_data["coordonnee_cartographique_x_ban"], dpe_data["coordonnee_cartographique_y_ban"])
+
+
 # Side Bar
 slide_bar = st.sidebar
 slide_bar.button("Quelques statistiques")
@@ -42,6 +62,16 @@ with grid.cell(column_span="all"):
     grid.metric("Age moyen des logements", f"{age_moyen_logement:.0f} ans", border=True)
     grid.metric("Cout moyen du chauffage", f"{cout_moyen_chauffage:.0f} €", border=True)
 
+# Carte simple des déclaration DPE
+st.subheader("Répartition géographique des DPE")
+
+st.map(
+    dpe_data,
+    latitude="latitude",
+    longitude="longitude"
+)
+
+# Extrait du jeu de données
 st.dataframe(data_print,
              width='content', 
              hide_index=True,
@@ -50,3 +80,4 @@ st.dataframe(data_print,
              "surface_habitable_logement": "Surface habitable",
              "periode_construction" : "Periode de construction",
              "etiquette_dpe": "Etiquette DPE"})
+
