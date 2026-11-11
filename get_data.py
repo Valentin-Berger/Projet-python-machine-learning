@@ -8,7 +8,7 @@ url = "https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant/lines"
 
 cp = ["69006","69007","69008"]  # Liste des codes postaux à filtrer
 variables = ["numero_dpe", "code_postal_ban", "adresse_ban", "coordonnee_cartographique_x_ban", "coordonnee_cartographique_y_ban", 
-             "etiquette_dpe", "type_batiment", "periode_construction", 
+             "etiquette_dpe", "type_batiment", "periode_construction", "annee_construction",
              "surface_habitable_immeuble", "surface_habitable_logement","hauteur_sous_plafond", "nombre_niveau_immeuble", 
              "nombre_appartement", "zone_climatique", "classe_altitude", "qualite_isolation_murs","isolation_toiture",
              "qualite_isolation_menuiseries", "qualite_isolation_plancher_bas", 
