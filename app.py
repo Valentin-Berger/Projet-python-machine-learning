@@ -2,6 +2,21 @@ import streamlit as st
 import pandas as pd
 from datetime import datetime
 from pyproj import Transformer
+import base64
+
+# CSS pour la couleurs des titres
+st.markdown("""
+    <style>
+        /* Titres de la zone principale */
+        h1,
+        h2,
+        h3 {
+            color: #E8B95D !important ;
+        }
+    </style>
+""", unsafe_allow_html=True)
+
+
 
 # Importation des données
 dpe_data = pd.read_csv("dpe_data_full.csv")
@@ -40,16 +55,22 @@ dpe_data = dpe_data[
 
 # Side Bar
 slide_bar = st.sidebar
+slide_bar.image("DPE Insight logo.png", width=80)
 slide_bar.button("Quelques statistiques")
 slide_bar.button("Prédire votre DPE")
 
+with open("DPE Insight logo.png", "rb") as f:
+    logo = base64.b64encode(f.read()).decode()
+
+with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+    st.image("DPE Insight logo.png", width=100)
+    st.title("DPE Insight")
 # Titre
 with st.container():
-    st.title("DPE Insights")
     st.write("Mieux comprendre le diagnosiques de performance énergétique de son logement en quelques clics !")
 
 
-st.subheader("Queques chiffre clés sur notre jeu de données")
+st.subheader("Quelques chiffres clés sur notre jeu de données")
 # KPI
 grid = st.grid(4)
 with grid.cell(column_span="all"):
