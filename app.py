@@ -25,23 +25,17 @@ cout_moyen_chauffage = dpe_data[dpe_data["type_batiment"].isin(["maison", "appar
 nombre_communes = dpe_data["Ville"].nunique()
 age_moyen_logement = datetime.now().year - (dpe_data["annee_construction"].mean().item())
 
-# Supression des valeurs manquantes
-dpe_data = dpe_data[
-    (dpe_data["coordonnee_cartographique_x_ban"] != 0) &
-    (dpe_data["coordonnee_cartographique_y_ban"] != 0)
-]
-
-dpe_data = dpe_data.dropna(
-    subset=[
-        "coordonnee_cartographique_x_ban",
-        "coordonnee_cartographique_y_ban"
-    ]
-)
 
 # Conversion des coordonnées géographique Lambert 93 (utilisé en France) en WGS84 (sysème mondial)
 lambert93_to_wgs84 = Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
 dpe_data["longitude"], dpe_data["latitude"] = lambert93_to_wgs84.transform(
     dpe_data["coordonnee_cartographique_x_ban"], dpe_data["coordonnee_cartographique_y_ban"])
+
+# Supression des erreurs de coordonnées en n'acceptant les point de la France métropolitaine uniquement
+dpe_data = dpe_data[
+    dpe_data["latitude"].between(41, 52) &
+    dpe_data["longitude"].between(-6, 10)
+].copy()
 
 
 # Side Bar
@@ -51,9 +45,11 @@ slide_bar.button("Prédire votre DPE")
 
 # Titre
 with st.container():
-    st.title("DPE Insight")
-    st.write("Mieux comprendre le diagnosiques de performance énergétique de votre logement en quelques clics !")
+    st.title("DPE Insights")
+    st.write("Mieux comprendre le diagnosiques de performance énergétique de son logement en quelques clics !")
 
+
+st.subheader("Queques chiffre clés sur notre jeu de données")
 # KPI
 grid = st.grid(4)
 with grid.cell(column_span="all"):
@@ -72,12 +68,11 @@ st.map(
 )
 
 # Extrait du jeu de données
-st.dataframe(data_print,
-             width='content', 
-             hide_index=True,
-             column_config={
-             "type_batiment" : "Type de batiment",
-             "surface_habitable_logement": "Surface habitable",
-             "periode_construction" : "Periode de construction",
-             "etiquette_dpe": "Etiquette DPE"})
-
+#st.dataframe(data_print,
+#             width='content', 
+#             hide_index=True,
+#             column_config={
+#             "type_batiment" : "Type de batiment",
+#             "surface_habitable_logement": "Surface habitable",
+#             "periode_construction" : "Periode de construction",
+#             "etiquette_dpe": "Etiquette DPE"})
