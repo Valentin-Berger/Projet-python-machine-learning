@@ -3,6 +3,7 @@ import pandas as pd
 from datetime import datetime
 from pyproj import Transformer
 import base64
+import pydeck as pdk
 
 # CSS pour la couleurs des titres
 st.markdown("""
@@ -59,8 +60,10 @@ slide_bar.image("DPE Insight logo.png", width=80)
 slide_bar.button("Quelques statistiques")
 slide_bar.button("Prédire votre DPE")
 
+# Logo
 with open("DPE Insight logo.png", "rb") as f:
     logo = base64.b64encode(f.read()).decode()
+
 
 with st.container(horizontal=True, vertical_alignment="center", gap="small"):
     st.image("DPE Insight logo.png", width=100)
@@ -82,12 +85,6 @@ with grid.cell(column_span="all"):
 # Carte simple des déclaration DPE
 st.subheader("Répartition géographique des DPE")
 
-st.map(
-    dpe_data,
-    latitude="latitude",
-    longitude="longitude"
-)
-
 # Extrait du jeu de données
 #st.dataframe(data_print,
 #             width='content', 
@@ -97,3 +94,67 @@ st.map(
 #             "surface_habitable_logement": "Surface habitable",
 #             "periode_construction" : "Periode de construction",
 #             "etiquette_dpe": "Etiquette DPE"})
+
+# Création d'un dataframe avec uniquement les colonnes utiles pour la carte
+map_df = dpe_data[["etiquette_dpe", "latitude", "longitude", "adresse_ban", "surface_habitable_logement", "cout_chauffage"]]
+
+# Définition de la règle de couleur en fonction de l'étiquette DPE dans un dictionnaire   
+colors = {
+    "A": "#008F39",
+    "B": "#65B832",
+    "C": "#B8D432",
+    "D": "#F2D13D",
+    "E": "#F39A38",
+    "F": "#E85B32",
+    "G": "#B82025"
+}
+
+# Replissage de la colonne de couleur pour chaque déclaration dpe
+map_df["couleur_point"] = map_df["etiquette_dpe"].map(colors).fillna("#999999")
+
+# Conversion des codes couleurs en nombres entier
+map_df["couleur_point"] = map_df["couleur_point"].apply(
+    lambda c: [int(c[i:i+2], 16) for i in (1, 3, 5)]
+)
+
+
+# Couche des points
+layer = pdk.Layer(
+    "ScatterplotLayer",
+    data=map_df,
+    get_position=["longitude", "latitude"],
+    get_radius=80,
+    radius_min_pixels=4,
+    radius_max_pixels=10,
+    pickable=True,
+    auto_highlight=True,
+    get_fill_color="couleur_point"
+)
+
+# Position initiale de la carte
+view_state = pdk.ViewState(
+    latitude=map_df["latitude"].mean(),
+    longitude=map_df["longitude"].mean(),
+    zoom=10,
+    pitch=0
+)
+
+# Création de la carte
+deck = pdk.Deck(
+    layers=[layer],
+    initial_view_state=view_state,
+    tooltip={
+        "html": """
+        <b>{adresse_ban}</b>
+        <br/>DPE : {etiquette_dpe}
+        <br/>Surface : {surface_habitable_logement} m²
+        <br/>Coût chauffage : {cout_chauffage} €
+        """,
+        "style": {
+            "backgroundColor": "#14243A",
+            "color": "white"
+        }
+    }
+)
+
+st.pydeck_chart(deck)
