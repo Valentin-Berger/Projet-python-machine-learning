@@ -6,16 +6,16 @@ import base64
 import pydeck as pdk
 
 # CSS pour la couleurs des titres
-st.markdown("""
-    <style>
-        /* Titres de la zone principale */
-        h1,
-        h2,
-        h3 {
-            color: #E8B95D !important ;
-        }
-    </style>
-""", unsafe_allow_html=True)
+#st.markdown("""
+#    <style>
+#        /* Titres de la zone principale */
+#        h1,
+#        h2,
+#        h3 {
+#            color: #E8B95D !important ;
+#        }
+#    </style>
+#""", unsafe_allow_html=True)
 
 # Importation des données
 dpe_data = pd.read_csv("dpe_data_full.csv")

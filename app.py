@@ -9,7 +9,8 @@ st.set_page_config(
 
 pages = [
     st.Page("accueil.py", title = "Accueil"),
-    st.Page("statistiques.py", title = "Statistiques"),
+    st.Page("contexte.py", title = "Contexte"),
+    st.Page("statistiques.py", title = "Statistiques")
 ]
 pg = st.navigation(pages)
 
