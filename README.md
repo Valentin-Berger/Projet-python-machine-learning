@@ -1,6 +1,6 @@
 # Projet-python-machine-learning
 
-DPE Insight est une application interactive développée avec Streamlit permettant d'explorer les diagnostics de performance énergétique (DPE) des logements et d'estimer leur classe énergétique à l'aide de modèles de Machine Learning.
+DPE Insight est une application interactive développée avec Streamlit permettant d'explorer les diagnostics de performance énergétique (DPE) des logements et d'estimer leur classe énergétique à l'aide d'un modèle de Machine Learning.
 
 ## Fonctionnalités
 
@@ -53,6 +53,7 @@ http://localhost:8501
 - Pandas / NumPy : manipulation et traitement des données.
 - Scikit-learn : entraînement et utilisation des modèles de Machine Learning.
 - Plotly : visualisations interactives.
+- PyDeck : carte intéractive.
 
 ## Données
 Les données utilisées proviennent de la base publique des diagnostics de performance énergétique (DPE) de l'ADEME.
