@@ -36,7 +36,9 @@ cols_drop = ["nom_commune_ban",
             "coordonnee_cartographique_x_ban",
             "coordonnee_cartographique_y_ban",
             "adresse_ban", 
-            "code_postal_ban"]
+            "code_postal_ban",
+            "type_energie_n1",
+            "ubat_w_par_m2_k"]
 df = df.drop(columns=cols_drop, errors="ignore")
 
 # Suppression des doublons
