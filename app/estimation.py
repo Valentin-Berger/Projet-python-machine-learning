@@ -3,10 +3,13 @@ import joblib
 import pandas as pd
 import os 
 
+# Définition des chemins vers les répertoire data, img et models
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 MODEL_DIR = os.path.join(ROOT_DIR, "models")
-st.header("Estimez votre DPE")
+
+
+st.header("Estimer votre DPE")
 
 dpe_data = pd.read_csv(os.path.join(DATA_DIR, "dpe_data_cleaned.csv"))
 modele = joblib.load(os.path.join(MODEL_DIR,"modele_dpe.joblib"))

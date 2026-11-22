@@ -6,9 +6,9 @@ import base64
 import pydeck as pdk
 import os
 
-
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
+IMG_DIR = os.path.join(ROOT_DIR, "img")
 
 # CSS pour la couleurs des titres
 #st.markdown("""
@@ -23,7 +23,7 @@ DATA_DIR = os.path.join(ROOT_DIR, "data")
 #""", unsafe_allow_html=True)
 
 # Importation des données
-dpe_data = pd.read_csv(os.path.join(DATA_DIR, "dpe_data_cleaned.csv"))
+dpe_data = pd.read_csv(os.path.join(DATA_DIR, "dpe_data_full.csv"))
 
 st.set_page_config(layout="wide")
 
@@ -64,12 +64,13 @@ dpe_data = dpe_data[
 #slide_bar.button("Prédire votre DPE")
 
 # Logo
-with open("DPE Insight logo.png", "rb") as f:
+path = os.path.join(IMG_DIR,"DPE Insight logo.png")
+with open(path, "rb") as f:
     logo = base64.b64encode(f.read()).decode()
 
 
 with st.container(horizontal=True, vertical_alignment="center", gap="small"):
-    st.image("DPE Insight logo.png", width=100)
+    st.image(path, width=100)
     st.title("DPE Insight")
 # Titre
 with st.container():
