@@ -14,39 +14,30 @@ from sklearn.metrics import classification_report, accuracy_score
 # 1. CHARGEMENT ET PREPARATION DES DONNEES
 # ==========================================
 
-df = pd.read_csv("data/dpe_data_full.csv")
+df = pd.read_csv("data/dpe_data_cleaned.csv")
 print("Chargement des données...", flush=True)
+
+print(df.info())
 
 # Suppression des immeubles
 df = df[df["type_batiment"] != "immeuble"].copy()
 
 # Suppression des variables inutiles
-cols_to_drop = [
-    "zone_climatique",
-    "nom_commune_ban",
-    "classe_altitude",
-    "annee_construction",
-    "deperditions_planchers_bas",
-    "deperditions_planchers_hauts",
-    "deperditions_renouvellement_air",
-    "deperditions_baies_vitrees",
-    "deperditions_murs",
-    "deperditions_ponts_thermiques",
-    "deperditions_enveloppe",
-    "type_emetteur_installation_chauffage_n1",
-    "_score",
-    "type_generateur_chauffage_principal_ecs",
-    "type_generateur_chauffage_principal",
-    "nombre_niveau_immeuble",
-    "qualite_isolation_plancher_haut_comble_perdu",
-    "surface_habitable_immeuble",
-    "numero_dpe",
-    "coordonnee_cartographique_x_ban",
-    "coordonnee_cartographique_y_ban",
-    "adresse_ban",
-    "code_postal_ban"
-]
-df = df.drop(columns=cols_to_drop, errors="ignore")
+cols_drop = ["nom_commune_ban", 
+            "classe_altitude",
+            "annee_construction",
+            "deperditions_planchers_bas",
+            "deperditions_planchers_hauts", 
+            "deperditions_renouvellement_air",
+            "deperditions_baies_vitrees",
+            "deperditions_murs",
+            "deperditions_ponts_thermiques",
+            "deperditions_enveloppe",
+            "coordonnee_cartographique_x_ban",
+            "coordonnee_cartographique_y_ban",
+            "adresse_ban", 
+            "code_postal_ban"]
+df = df.drop(columns=cols_drop, errors="ignore")
 
 # Suppression des doublons
 df = df.drop_duplicates()
