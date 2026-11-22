@@ -3,7 +3,7 @@ import joblib
 import pandas as pd
 import os 
 
-# Définition des chemins vers les répertoire data, img et models
+# Définition des chemins vers les répertoires data, img et models
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 MODEL_DIR = os.path.join(ROOT_DIR, "models")
@@ -17,28 +17,28 @@ modele = joblib.load(os.path.join(MODEL_DIR,"modele_dpe.joblib"))
 var_num = dpe_data.select_dtypes("float64").columns
 
 with st.form("form_estimation"):
-    besoin_chauffage = st.number_input("Consommation électrique anuelle dédiée au chauffage (en KWh)")
-    cout_chauffage = st.number_input("Cout annuel du chauffage (en €)")
-    hauteur_sous_plafond = st.number_input("Hauteur sous plafond (en mètres)")
-    surface_habitable_logement = st.number_input("Surface habtitable (en m²)")
+    besoin_chauffage = st.number_input("Consommation électrique annuelle dédiée au chauffage (en KWh)")
+    cout_chauffage = st.number_input("Coût annuel du chauffage (en €)")
+    hauteur_sous_plafond = st.number_input("Hauteur sous plafond (en m)")
+    surface_habitable_logement = st.number_input("Surface habitable (en m²)")
 
     col1, col2 = st.columns(2)
     with col1:
-        ventilation_posterieure_2012 = st.checkbox("La ventillation a été installé après 2012")
+        ventilation_posterieure_2012 = st.checkbox("La ventilation a été installée après 2012")
     with col2 : 
         isolation_toiture = st.checkbox("La toiture est isolée")
 
-    deperditions_murs = st.selectbox("Qualité de l'isolaion des murs", dpe_data["qualite_isolation_murs"].unique())
+    deperditions_murs = st.selectbox("Qualité de l'isolation des murs", dpe_data["qualite_isolation_murs"].unique())
     type_installation_solaire_n1 = st.selectbox("Type d'installation solaire", dpe_data["type_installation_solaire_n1"].unique())
     type_batiment = st.selectbox("Type de bâtiment", dpe_data["type_batiment"].unique())
-    periode_construction = st.selectbox("Periode dans laquelle votre logment a été construit", dpe_data["periode_construction"].unique())
+    periode_construction = st.selectbox("Période à laquelle votre logement a été construit", dpe_data["periode_construction"].unique())
     type_energie_principale_chauffage = st.selectbox("Type de chauffage principal", dpe_data["type_energie_principale_chauffage"].unique())
     qualite_isolation_murs = st.selectbox("Qualité d'isolation des murs", dpe_data["qualite_isolation_murs"].unique())
-    qualite_isolation_menuiseries = st.selectbox("Qualité d'isolation de menuiseries", dpe_data["qualite_isolation_menuiseries"].unique())
-    type_energie_principale_ecs = st.selectbox("Type d'énergie prncipal", dpe_data["type_energie_principale_ecs"].unique())
+    qualite_isolation_menuiseries = st.selectbox("Qualité de l'isolation des menuiseries", dpe_data["qualite_isolation_menuiseries"].unique())
+    type_energie_principale_ecs = st.selectbox("Type d'énergie principal de l'eau chaude sanitaire (ECS)", dpe_data["type_energie_principale_ecs"].unique())
     qualite_isolation_plancher_bas = st.selectbox("Qualité d'isolation des planchers", dpe_data["qualite_isolation_plancher_bas"].unique())
-    qualite_isolation_enveloppe = st.selectbox("Qualité d'isolation du logement", dpe_data["qualite_isolation_enveloppe"].unique()),
-    type_installation_ecs = st.selectbox("Type d'installation d'eau chaude sanitaire", dpe_data["type_installation_ecs"].unique())
+    qualite_isolation_enveloppe = st.selectbox("Qualité d'isolation du logement", dpe_data["qualite_isolation_enveloppe"].unique())
+    type_installation_ecs = st.selectbox("Type d'installation d'eau chaude sanitaire (ECS)", dpe_data["type_installation_ecs"].unique())
     type_installation_chauffage = st.selectbox("Type d'installation de chauffage", dpe_data["type_installation_chauffage"].unique())
 
 
@@ -72,7 +72,7 @@ donnees = {
 
 X = pd.DataFrame([donnees])
 
-for col in ["ventilation_post_2012", "isolation_toiture"]:
+for col in ["ventilation_posterieure_2012", "isolation_toiture"]:
         if col in dpe_data.columns:
             if pd.api.types.is_integer_dtype(dpe_data[col].dtype):
                 X[col] = X[col].astype(int)
