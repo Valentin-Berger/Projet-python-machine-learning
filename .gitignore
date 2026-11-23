@@ -1,2 +1,5 @@
-   venv/
-   dpe_data_full.csv
+dpe_conso_full.csv
+dpe_conso_clean.csv
+dpe_conso_test.csv
+echantillon_dpe_conso.csv
+__pycache__/

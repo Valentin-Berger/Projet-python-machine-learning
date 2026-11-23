@@ -1,0 +1,40 @@
+Données : 505617 lignes, 19 variables, 96379 adresses distinctes
+Train : 407321 lignes | Test : 98296 lignes (adresses jamais vues à l'entraînement)
+
+RÉSULTATS SUR LE JEU DE TEST (adresses jamais vues)
+                      MAE (kWh/m2)  RMSE (kWh/m2)    R2  MAE total (kWh/an)
+Baseline (médiane)           56.79          78.51 -0.07             3892.14
+Ridge                        36.52          50.25  0.56             2464.06
+RandomForest                 29.55          43.25  0.68             1961.43
+HistGradientBoosting         29.30          42.35  0.69             1956.06
+
+Meilleur modèle (RMSE le plus bas) : HistGradientBoosting
+
+Contrôle : HistGradientBoosting avec découpage ALÉATOIRE -> RMSE 39.9, R2 0.720
+           avec découpage PAR ADRESSE (honnête) -> RMSE 42.3, R2 0.690
+           L'écart mesure combien un découpage aléatoire gonflerait artificiellement le score.
+
+IMPORTANCE DES VARIABLES (hausse de l'erreur RMSE en kWh/m2 quand on mélange la variable)
+qualite_isolation_murs                          13.60
+type_energie_principale_chauffage               11.47
+surface_habitable_logement                      10.59
+qualite_isolation_enveloppe                      9.21
+periode_construction                             7.81
+qualite_isolation_plancher_haut_comble_perdu     4.59
+qualite_isolation_plancher_bas                   3.22
+qualite_isolation_menuiseries                    2.90
+type_batiment                                    2.77
+type_energie_principale_ecs                      1.86
+nom_commune_ban                                  1.69
+famille_emetteur                                 1.61
+type_installation_ecs                            1.47
+hauteur_sous_plafond                             0.89
+classe_inertie_batiment                          0.82
+type_installation_chauffage                      0.63
+nombre_niveau_logement                           0.44
+solaire_thermique                                0.37
+numero_etage_appartement                         0.23
+
+Modèle sauvegardé : models/modele_consommation.joblib
+Options de l'application : models/options_consommation.json
+Variables attendues en entrée : ['surface_habitable_logement', 'hauteur_sous_plafond', 'nombre_niveau_logement', 'numero_etage_appartement', 'type_batiment', 'periode_construction', 'classe_inertie_batiment', 'qualite_isolation_murs', 'qualite_isolation_menuiseries', 'qualite_isolation_plancher_bas', 'qualite_isolation_plancher_haut_comble_perdu', 'qualite_isolation_enveloppe', 'type_energie_principale_chauffage', 'type_installation_chauffage', 'famille_emetteur', 'type_energie_principale_ecs', 'type_installation_ecs', 'solaire_thermique', 'nom_commune_ban']

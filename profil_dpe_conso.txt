@@ -1,0 +1,351 @@
+
+======================================================================
+1. TAILLE ET IDENTIFIANTS
+======================================================================
+Lignes : 519296 | Colonnes : 40
+numero_dpe en double : 0
+Lignes entièrement identiques : 0
+Département (2 premiers chiffres du code postal) : {'69': 519296}
+Codes postaux : 91 | Communes : 382
+Dates d'établissement : 2021-07-01 -> 2026-11-10
+
+======================================================================
+2. VALEURS RENSEIGNEES PAR COLONNE (%)
+======================================================================
+type_generateur_chauffage_principal              29.8
+qualite_isolation_plancher_haut_comble_perdu     55.2
+annee_construction                               55.5
+isolation_toiture                                63.1
+logement_traversant                              63.5
+presence_brasseur_air                            63.5
+protection_solaire_exterieure                    63.5
+type_installation_chauffage                      88.9
+type_installation_ecs                            88.9
+numero_etage_appartement                         92.5
+qualite_isolation_plancher_bas                   95.8
+nombre_niveau_logement                           97.5
+surface_habitable_logement                       97.6
+type_installation_solaire_n1                     97.7
+type_emetteur_installation_chauffage_n1          97.9
+classe_inertie_batiment                          99.6
+zone_climatique                                  99.9
+classe_altitude                                  99.9
+adresse_ban                                      99.9
+periode_construction                            100.0
+hauteur_sous_plafond                            100.0
+etiquette_dpe                                   100.0
+type_batiment                                   100.0
+conso_5_usages_ef                               100.0
+code_postal_ban                                 100.0
+code_insee_ban                                  100.0
+numero_dpe                                      100.0
+qualite_isolation_murs                          100.0
+conso_5_usages_par_m2_ef                        100.0
+coordonnee_cartographique_x_ban                 100.0
+coordonnee_cartographique_y_ban                 100.0
+nom_commune_ban                                 100.0
+type_energie_principale_chauffage               100.0
+type_energie_n1                                 100.0
+qualite_isolation_enveloppe                     100.0
+qualite_isolation_menuiseries                   100.0
+type_energie_principale_ecs                     100.0
+methode_application_dpe                         100.0
+modele_dpe                                      100.0
+date_etablissement_dpe                          100.0
+
+======================================================================
+3. TYPES DE BATIMENT ET METHODES DE DPE
+======================================================================
+type_batiment
+appartement    449528
+maison          57614
+immeuble        12154
+
+methode_application_dpe
+dpe appartement individuel                                                    294807
+dpe appartement généré à partir des données DPE immeuble                      154713
+dpe maison individuelle                                                        57614
+dpe immeuble collectif                                                         12153
+dpe issu d'une étude thermique réglementaire RT2012 bâtiment : appartement         8
+dpe issu d'une étude thermique réglementaire RT2012 bâtiment : immeuble            1
+
+modele_dpe
+DPE 3CL 2021 méthode logement    519296
+
+======================================================================
+4. CIBLES (tous bâtiments, puis hors immeubles)
+======================================================================
+       conso_5_usages_ef  conso_5_usages_par_m2_ef  surface_habitable_logement
+count           519288.0                  519288.0                    506966.0
+mean             16218.5                     159.2                        65.8
+std             428486.2                    5339.4                        39.1
+min                164.4                       2.0                         1.0
+1%                1606.3                      46.0                        13.5
+5%                2230.3                      65.0                        18.8
+50%               7855.3                     131.0                        62.4
+95%              30873.4                     298.0                       130.0
+99%             194234.0                     407.0                       203.9
+max          305858058.6                 3847271.2                      3330.0
+
+Hors immeubles (507142 lignes) :
+       conso_5_usages_ef  conso_5_usages_par_m2_ef  surface_habitable_logement
+count           507134.0                  507134.0                    506953.0
+mean             10665.3                     159.3                        65.8
+std             429580.8                    5403.0                        38.9
+min                164.4                       2.2                         1.0
+1%                1600.8                      46.0                        13.5
+5%                2213.2                      65.0                        18.8
+50%               7677.2                     131.0                        62.4
+95%              24750.4                     298.0                       130.0
+99%              44991.9                     408.0                       203.8
+max          305858058.6                 3847271.2                      3330.0
+
+======================================================================
+5. ANOMALIES (hors immeubles)
+======================================================================
+Surface manquante           : 189
+Surface < 9 m2              : 76
+Surface > 300 m2            : 945
+Conso <= 0                  : 0
+Conso/m2 < 15               : 78
+Conso/m2 > 600              : 644
+Hauteur sous plafond <2 ou >4 : 1974
+Incohérence conso_ef vs conso/m2 x surface (>10%) : 58
+
+======================================================================
+6. MODALITES DES VARIABLES CATEGORIELLES (hors immeubles)
+======================================================================
+
+--- etiquette_dpe (7 modalités, 0 manquants)
+etiquette_dpe
+C    218314
+D    158843
+E     72364
+F     22711
+B     19779
+G     12366
+A      2765
+
+--- type_batiment (2 modalités, 0 manquants)
+type_batiment
+appartement    449528
+maison          57614
+
+--- periode_construction (10 modalités, 0 manquants)
+periode_construction
+1948-1974     160409
+avant 1948    137604
+1989-2000      50745
+2013-2021      43591
+2006-2012      42374
+1983-1988      18580
+1975-1977      17786
+1978-1982      16365
+2001-2005      15736
+après 2021      3952
+
+--- classe_inertie_batiment (4 modalités, 2020 manquants)
+classe_inertie_batiment
+Moyenne        158419
+Lourde         144011
+Légère         122284
+Très lourde     80408
+NaN              2020
+
+--- zone_climatique (9 modalités, 407 manquants)
+zone_climatique
+H1c            503965
+H1a              1517
+H3                505
+NaN               407
+H1b               225
+H2c               190
+Non affecté       124
+H2a               105
+H2b                66
+H2d                38
+
+--- classe_altitude (4 modalités, 407 manquants)
+classe_altitude
+inférieur à 400m    492753
+400-800m             13668
+NaN                    407
+supérieur à 800m       190
+Non affecté            124
+
+--- qualite_isolation_murs (4 modalités, 35 manquants)
+qualite_isolation_murs
+insuffisante    273023
+bonne            93441
+très bonne       77931
+moyenne          62712
+NaN                 35
+
+--- qualite_isolation_menuiseries (4 modalités, 0 manquants)
+qualite_isolation_menuiseries
+moyenne         216450
+bonne           109503
+très bonne      103192
+insuffisante     77997
+
+--- qualite_isolation_plancher_bas (4 modalités, 21888 manquants)
+qualite_isolation_plancher_bas
+très bonne      239728
+insuffisante    140084
+bonne            62038
+moyenne          43404
+NaN              21888
+
+--- qualite_isolation_plancher_haut_comble_perdu (4 modalités, 224801 manquants)
+qualite_isolation_plancher_haut_comble_perdu
+NaN             224801
+très bonne      212036
+insuffisante     29987
+moyenne          26705
+bonne            13613
+
+--- qualite_isolation_enveloppe (4 modalités, 0 manquants)
+qualite_isolation_enveloppe
+insuffisante    256537
+bonne            87503
+très bonne       86562
+moyenne          76540
+
+--- type_energie_n1 (13 modalités, 0 manquants)
+type_energie_n1
+Gaz naturel                                                     227723
+Électricité                                                     181983
+Réseau de Chauffage urbain                                       81110
+Fioul domestique                                                  9242
+Bois – Bûches                                                     3161
+Bois – Granulés (pellets) ou briquettes                           2656
+GPL                                                                877
+Propane                                                            204
+Bois – Plaquettes d’industrie                                       63
+Électricité d'origine renouvelable utilisée dans le bâtiment        50
+Bois – Plaquettes forestières                                       45
+Charbon                                                             26
+
+--- type_energie_principale_chauffage (13 modalités, 0 manquants)
+type_energie_principale_chauffage
+Gaz naturel                                                     224106
+Électricité                                                     185267
+Réseau de Chauffage urbain                                       80991
+Fioul domestique                                                  8908
+Bois – Bûches                                                     3863
+Bois – Granulés (pellets) ou briquettes                           2774
+GPL                                                                857
+Propane                                                            204
+Bois – Plaquettes d’industrie                                       65
+Bois – Plaquettes forestières                                       44
+Électricité d'origine renouvelable utilisée dans le bâtiment        36
+Charbon                                                             25
+
+--- type_generateur_chauffage_principal (129 modalités, 356666 manquants)
+type_generateur_chauffage_principal
+NaN                                                                     356666
+Réseau de chaleur isolé                                                  20787
+Chaudière gaz à condensation après 2015                                  20306
+radiateur électrique NFC, NF** et NF***                                  18399
+Chaudière gaz à condensation 2001-2015                                   13052
+Chaudière gaz standard 2001-2015                                          9976
+Radiateur électrique à accumulation                                       9758
+Convecteur électrique NFC, NF** et NF***                                  9493
+Panneau rayonnant électrique NFC, NF** et NF***                           8544
+Chaudière gaz basse température 2001-2015                                 5403
+Chaudière(s) gaz multi bâtiment modélisée comme un réseau de chaleur      4788
+PAC air/air installée à partir de 2015                                    3784
+
+--- type_installation_chauffage (3 modalités, 57614 manquants)
+type_installation_chauffage
+individuel                      263906
+collectif                       173240
+NaN                              57614
+mixte (collectif-individuel)     12382
+
+--- type_emetteur_installation_chauffage_n1 (47 modalités, 10630 manquants)
+type_emetteur_installation_chauffage_n1
+radiateur électrique NFC, NF** et NF***                                                                                 64074
+Radiateur bitube avec robinet thermostatique sur réseau collectif eau chaude haute température(sup ou egal 65°C)        47206
+Radiateur bitube avec robinet thermostatique sur réseau individuel eau chaude basse ou moyenne température(inf 65°C)    46408
+Radiateur bitube avec robinet thermostatique sur réseau individuel eau chaude haute température(sup ou egal 65°C)       41291
+Radiateur bitube avec robinet thermostatique sur réseau collectif eau chaude basse ou moyenne température(inf 65°C)     39095
+Radiateur bitube sans robinet thermostatique sur réseau collectif eau chaude haute température(sup ou egal 65°C)        34845
+Convecteur électrique NFC, NF** et NF***                                                                                31486
+Panneau rayonnant NFC, NF** et NF***                                                                                    30030
+Radiateur électrique à accumulation                                                                                     19337
+Plancher chauffant sur réseau collectif eau chaude basse ou moyenne température(inf 65°C)                               16875
+Radiateur bitube sans robinet thermostatique sur réseau individuel eau chaude haute température(sup ou egal 65°C)       14638
+Plancher chauffant sur réseau collectif eau chaude haute température(sup ou egal 65°C)                                  13899
+
+--- type_energie_principale_ecs (14 modalités, 0 manquants)
+type_energie_principale_ecs
+Électricité                                221667
+Gaz naturel                                208998
+Réseau de Chauffage urbain                  57231
+Non affecté                                 11749
+Fioul domestique                             4689
+Bois – Granulés (pellets) ou briquettes      1500
+GPL                                           741
+Bois – Bûches                                 283
+Propane                                       202
+Bois – Plaquettes d’industrie                  47
+Bois – Plaquettes forestières                  25
+Butane                                          7
+
+--- type_installation_ecs (3 modalités, 57614 manquants)
+type_installation_ecs
+individuel                      318100
+collectif                       131055
+NaN                              57614
+mixte (collectif-individuel)       373
+
+--- type_installation_solaire_n1 (5 modalités, 11749 manquants)
+type_installation_solaire_n1
+Non affecté                            477631
+ECS solaire seule sup 5 ans             15024
+NaN                                     11749
+ECS solaire seule inf 5 ans              2071
+Chauffage solaire (seul ou combiné)       552
+Chauffage + ECS solaire                   115
+
+--- methode_application_dpe (4 modalités, 0 manquants)
+methode_application_dpe
+dpe appartement individuel                                                    294807
+dpe appartement généré à partir des données DPE immeuble                      154713
+dpe maison individuelle                                                        57614
+dpe issu d'une étude thermique réglementaire RT2012 bâtiment : appartement         8
+
+--- modele_dpe (1 modalités, 0 manquants)
+modele_dpe
+DPE 3CL 2021 méthode logement    507142
+
+======================================================================
+7. CONSOMMATION MEDIANE PAR ETIQUETTE DPE (hors immeubles)
+======================================================================
+              conso_5_usages_ef         conso_5_usages_par_m2_ef        
+                         median   count                   median   count
+etiquette_dpe                                                           
+A                        3400.0    2765                     31.0    2765
+B                        4492.0   19779                     60.0   19779
+C                        5774.0  218310                     97.0  218310
+D                       10138.0  158840                    163.0  158840
+E                       13560.0   72364                    238.0   72364
+F                       16757.0   22711                    301.0   22711
+G                       18619.0   12365                    353.0   12365
+
+======================================================================
+8. VARIABLES NUMERIQUES : CORRELATION AVEC LA CIBLE (hors immeubles)
+======================================================================
+numero_etage_appartement          -0.02
+coordonnee_cartographique_x_ban   -0.00
+annee_construction                -0.00
+coordonnee_cartographique_y_ban    0.00
+hauteur_sous_plafond               0.00
+surface_habitable_logement         0.00
+isolation_toiture                  0.00
+logement_traversant                0.00
+presence_brasseur_air             -0.00
+protection_solaire_exterieure     -0.00
+nombre_niveau_logement             0.01
+conso_5_usages_ef                  1.00
