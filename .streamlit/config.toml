@@ -1,0 +1,25 @@
+
+[theme]
+base = "dark"
+
+# Couleurs générales
+primaryColor = "#E8B95D"
+backgroundColor = "#172A46"
+secondaryBackgroundColor = "#203956"
+textColor = "#FFFFFF"
+
+# Liens et bordures
+linkColor = "#E8B95D"
+borderColor = "#354B65"
+
+# Typographie
+font = "sans serif"
+
+[theme.sidebar]
+# Sidebar plus foncée
+backgroundColor = "#102038"
+secondaryBackgroundColor = "#172A46"
+textColor = "#FFFFFF"
+primaryColor = "#E8B95D"
+linkColor = "#E8B95D"
+borderColor = "#263B55"
