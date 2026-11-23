@@ -41,7 +41,8 @@ pages = [
     st.Page("app/accueil.py", title = "Accueil"),
     st.Page("app/contexte.py", title = "Contexte"),
     st.Page("app/statistiques.py", title = "Statistiques"),
-    st.Page("app/estimation.py", title = "Estimer votre DPE")
+    st.Page("app/estimation.py", title = "Estimer votre DPE"),
+    st.Page("app/consommation.py", title = "Estimer votre consommation")
 ]
 pg = st.navigation(pages)
 
