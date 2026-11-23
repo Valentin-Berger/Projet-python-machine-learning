@@ -1,0 +1,9 @@
+                                                       MAE    RMSE     R2  temps (s)
+0. Référence (modèle actuel)                        30.404  43.566  0.679     23.861
+1. Cible en logarithme                              29.638  43.550  0.679     19.467
+2a. Plus d'itérations, pas plus petit               30.120  43.133  0.685     40.041
+2b. + feuilles plus petites + régularisation        29.950  43.001  0.687     33.484
+2c. Arbres plus profonds                            30.106  43.129  0.685     52.292
+3. + commune (connue de l'utilisateur)              29.767  42.784  0.690     25.032
+4. + coordonnées (position exacte)                  29.630  42.560  0.694     21.952
+X. + étiquette DPE (TRICHE, pour la démonstration)  15.460  21.233  0.924     21.046

@@ -1,0 +1,40 @@
+NETTOYAGE de dpe_conso_full.csv : 519296 lignes, 40 colonnes
+
+ÉTAPE 1 - Filtres sur le périmètre et la plausibilité
+- Immeubles entiers (conso de tout le bâtiment)                  retirées :    12154 ( 2.34% du total) | reste 507142
+- DPE issus d'une étude RT2012 (autre méthode de calcul)         retirées :        8 ( 0.00% du total) | reste 507134
+- Cible (consommation) manquante                                 retirées :        8 ( 0.00% du total) | reste 507126
+- Surface manquante                                              retirées :      189 ( 0.04% du total) | reste 506937
+- Surface invraisemblable (appart. 9-250 m2, maison 15-400 m2)   retirées :      604 ( 0.12% du total) | reste 506333
+- Consommation/m2 hors de [15 ; 600] kWh/m2/an                   retirées :      716 ( 0.14% du total) | reste 505617
+- Incohérence conso totale vs conso/m2 x surface (> 10 %)        retirées :        0 ( 0.00% du total) | reste 505617
+
+ÉTAPE 1 terminée : 505617 lignes conservées sur 519296 (97.4%)
+
+ÉTAPE 2 - Valeurs mises à vide (la ligne est gardée)
+- hauteur_sous_plafond hors [2 ; 4] m mise à vide : 1939 valeurs (max observé : 2049 m). Sera remplacée par la MÉDIANE dans le pipeline.
+
+ÉTAPE 3 - Manquants dont l'absence a un sens
+- type_installation_chauffage : vide pour 57123 maisons (-> « individuel ») ; vide pour 0 appartements (laissé au pipeline)
+- type_installation_ecs : vide pour 57123 maisons (-> « individuel ») ; vide pour 0 appartements (laissé au pipeline)
+- qualite_isolation_plancher_haut_comble_perdu : 224151 vides = pas de comble perdu -> « non applicable »
+
+ÉTAPE 4 - Regroupement des modalités
+- type_emetteur_installation_chauffage_n1 : 47 libellés -> 8 familles
+- type_energie_principale_chauffage : 13 -> 7 modalités
+- type_energie_principale_ecs : 14 -> 8 modalités
+- solaire_thermique : 3.5% de logements avec solaire thermique
+
+DIAGNOSTICS pour la suite
+- Adresses ayant plusieurs DPE : 49.1% -> découpage train/test PAR ADRESSE obligatoire (sinon fuite entre appartements du même immeuble)
+- Valeurs manquantes restantes dans les variables du modèle (à traiter dans le pipeline, train seul) :
+  numero_etage_appartement          7.10
+  qualite_isolation_plancher_bas    4.33
+  famille_emetteur                  2.06
+  classe_inertie_batiment           0.40
+  hauteur_sous_plafond              0.38
+  nombre_niveau_logement            0.14
+  qualite_isolation_murs            0.01
+- Cible conso_5_usages_par_m2_ef : médiane 131, moyenne 150, min 15, max 600 kWh/m2/an
+
+Fichier créé : dpe_conso_clean.csv (505617 lignes, 28 colonnes)
