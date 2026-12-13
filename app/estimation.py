@@ -17,7 +17,7 @@ modele = joblib.load(os.path.join(MODEL_DIR,"modele_dpe.joblib"))
 var_num = dpe_data.select_dtypes("float64").columns
 
 with st.form("form_estimation"):
-    besoin_chauffage = st.number_input("Consommation électrique annuelle dédiée au chauffage (en KWh)")
+    #besoin_chauffage = st.number_input("Consommation électrique annuelle dédiée au chauffage (en KWh)")
     cout_chauffage = st.number_input("Coût annuel du chauffage (en €)")
     hauteur_sous_plafond = st.number_input("Hauteur sous plafond (en m)")
     surface_habitable_logement = st.number_input("Surface habitable (en m²)")
@@ -53,7 +53,7 @@ donnees = {
         "cout_chauffage": cout_chauffage,
         "hauteur_sous_plafond": hauteur_sous_plafond,
         "surface_habitable_logement": surface_habitable_logement,
-        "besoin_chauffage": besoin_chauffage,
+        #"besoin_chauffage": besoin_chauffage,
         "ventilation_posterieure_2012": ventilation_posterieure_2012,
         "isolation_toiture": isolation_toiture,
         "deperditions_murs": deperditions_murs,
