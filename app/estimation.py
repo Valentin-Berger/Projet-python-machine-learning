@@ -27,8 +27,6 @@ with st.form("form_estimation"):
         ventilation_posterieure_2012 = st.checkbox("La ventilation a été installée après 2012")
     with col2 : 
         isolation_toiture = st.checkbox("La toiture est isolée")
-
-    deperditions_murs = st.selectbox("Qualité de l'isolation des murs", dpe_data["qualite_isolation_murs"].unique())
     type_installation_solaire_n1 = st.selectbox("Type d'installation solaire", dpe_data["type_installation_solaire_n1"].unique())
     type_batiment = st.selectbox("Type de bâtiment", dpe_data["type_batiment"].unique())
     periode_construction = st.selectbox("Période à laquelle votre logement a été construit", dpe_data["periode_construction"].unique())
@@ -53,10 +51,8 @@ donnees = {
         "cout_chauffage": cout_chauffage,
         "hauteur_sous_plafond": hauteur_sous_plafond,
         "surface_habitable_logement": surface_habitable_logement,
-        #"besoin_chauffage": besoin_chauffage,
         "ventilation_posterieure_2012": ventilation_posterieure_2012,
         "isolation_toiture": isolation_toiture,
-        "deperditions_murs": deperditions_murs,
         "type_installation_solaire_n1": type_installation_solaire_n1,
         "type_batiment": type_batiment,
         "periode_construction": periode_construction,

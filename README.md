@@ -13,7 +13,7 @@ DPE Insight est une application interactive développée avec Streamlit permetta
 
 1. Cloner le dépôt
 
-`git clone <URL_DU_DEPOT>`
+`git clone https://github.com/Valentin-Berger/Projet-python-machine-learning.git`
 
 2. Accéder au dossier du projet
 
@@ -21,9 +21,9 @@ DPE Insight est une application interactive développée avec Streamlit permetta
 
 3. Créer un environnement virtuel
 
-Python 3.11 est recommandé.
+Python 3.12 est recommandé.
 
-`python3.11 -m venv venv`
+`python3.12 -m venv venv`
 
 Activer l'environnement virtuel :
 
