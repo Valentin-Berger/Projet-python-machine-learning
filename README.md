@@ -41,7 +41,7 @@ Windows
 
 5. Lancer l'application
 
-`streamlit run app/app.py`
+`streamlit run app.py`
 
 L'application sera accessible depuis votre navigateur à l'adresse :
 
